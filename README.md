@@ -17,10 +17,14 @@ n8n-nodes-whisper
 ## Credential - bring your own key
 
 The control operations use a **Whisper API** credential: your own key (typically
-`whisper_live_…`). Create one at <https://whisper.online/platform>, then in n8n add a
-**Whisper API** credential and paste the key. It is sent as the `X-API-Key` header to the
+`whisper_live_…`). Create a dedicated key for n8n on the
+[API keys page](https://console.whisper.security/api-keys) and use it only here, so usage
+is reported per integration and you can revoke it without touching your other keys. Then in
+n8n add a **Whisper API** credential and paste the key. It is sent as the `X-API-Key` header to the
 control plane - the same header the [`whisper` CLI](https://github.com/whisper-sec/whisper-cli)
-uses - and nothing is baked into the node.
+uses - and nothing is baked into the node. Every request the node sends also carries
+`User-Agent: whisper-n8n/<version>`, `X-Whisper-Client: whisper-n8n` and
+`X-Whisper-Client-Version: <version>`.
 
 The two **keyless** operations (Verify Identity, RDAP Lookup) read only public data and
 need no credential at all.

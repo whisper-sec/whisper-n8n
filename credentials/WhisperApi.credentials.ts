@@ -6,6 +6,8 @@ import type {
 	INodeProperties,
 } from 'n8n-workflow';
 
+import { CLIENT_HEADERS } from '../nodes/Whisper/client';
+
 /**
  * Whisper API credential - the user's own Whisper key.
  *
@@ -17,6 +19,10 @@ import type {
  * Policy, Get Logs, Revoke, Get Egress Config) require this credential. The keyless
  * convenience operations (Verify Identity, RDAP Lookup) read only public data and need
  * no credential at all.
+ *
+ * Use a dedicated key for n8n: create one on https://console.whisper.security/api-keys
+ * and use it only here, so usage is reported per integration and the key can be revoked
+ * without touching your other keys.
  */
 export class WhisperApi implements ICredentialType {
 	name = 'whisperApi';
@@ -34,7 +40,7 @@ export class WhisperApi implements ICredentialType {
 			default: '',
 			required: true,
 			description:
-				'Your Whisper API key (typically starts with whisper_live_). It is sent as the X-API-Key header to the control plane - never stored in the node. Create one at https://whisper.online/platform.',
+				'Your Whisper API key (typically starts with whisper_live_). It is sent as the X-API-Key header to the control plane - never stored in the node. Use a dedicated key for n8n, created on https://console.whisper.security/api-keys.',
 		},
 		{
 			displayName: 'Control Plane URL',
@@ -64,6 +70,7 @@ export class WhisperApi implements ICredentialType {
 			url: '={{$credentials.controlUrl}}',
 			method: 'POST',
 			headers: {
+				...CLIENT_HEADERS,
 				'Content-Type': 'application/json',
 				Accept: 'application/json',
 			},
