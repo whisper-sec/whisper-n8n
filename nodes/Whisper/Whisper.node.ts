@@ -14,6 +14,7 @@ import {
 	type JsonObject,
 } from 'n8n-workflow';
 
+import { CLIENT_HEADERS } from './client';
 import { GRAPH_RECIPES, type GraphRecipe } from './GraphCatalog';
 import {
 	controlProblem,
@@ -676,7 +677,7 @@ async function runKeyed(
 		response = await this.helpers.httpRequestWithAuthentication.call(this, 'whisperApi', {
 			method: 'POST' as IHttpRequestMethods,
 			url: controlUrl,
-			headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+			headers: { ...CLIENT_HEADERS, 'Content-Type': 'application/json', Accept: 'application/json' },
 			body: { query },
 			json: true,
 		});
@@ -801,7 +802,7 @@ async function runKeyless(
 		response = await this.helpers.httpRequest({
 			method: 'GET' as IHttpRequestMethods,
 			url,
-			headers: { Accept: accept },
+			headers: { ...CLIENT_HEADERS, Accept: accept },
 			json: true,
 		});
 	} catch (error) {
@@ -885,7 +886,7 @@ async function graphQuery(
 		response = await this.helpers.httpRequestWithAuthentication.call(this, 'whisperApi', {
 			method: 'POST' as IHttpRequestMethods,
 			url: graphUrl,
-			headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+			headers: { ...CLIENT_HEADERS, 'Content-Type': 'application/json', Accept: 'application/json' },
 			body: { query: cypher, parameters },
 			json: true,
 		});
@@ -952,7 +953,7 @@ async function runFlowRecipe(
 		raw = await this.helpers.httpRequestWithAuthentication.call(this, 'whisperApi', {
 			method: 'POST' as IHttpRequestMethods,
 			url: FLOW_RUN_URL,
-			headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+			headers: { ...CLIENT_HEADERS, 'Content-Type': 'application/json', Accept: 'text/event-stream' },
 			body: JSON.stringify(body),
 			json: false,
 			timeout: FLOW_RUN_TIMEOUT_MS,
